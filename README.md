@@ -42,3 +42,13 @@ One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
 
 Live at `https://dineshsankaran04-eng.github.io/Dinesh-Playground/`. The build sets the base path
 from the repo name; direct links to `/explorations/<slug>` work via a generated `404.html`.
+
+## Analytics (Google Analytics 4)
+
+1. Put your Measurement ID in `src/config/site.ts` → `gaMeasurementId: 'G-XXXXXXX'` and push.
+2. In GA: Admin → Data streams → your stream → Enhanced measurement → Page views → Show advanced
+   settings → turn **off** "Page changes based on browser history events" (the site sends page views
+   itself; leaving it on double-counts).
+
+Analytics only loads on the built site, never in `npm run dev`. Custom events: `track('name')` from
+`src/lib/analytics.ts` (the Peek Logo sends `peek_hi` when someone finds the greeting).

@@ -10,6 +10,8 @@
    Every phase is a set of Web Animations, so a change of mind mid-way reverses the running set from where it is.
    With reduced motion the logo switches between its closed and open states with no movement. */
 
+import { track } from '../../lib/analytics';
+
 const T = { intent: 100, leave: 150, talkBeat: 140, touchHold: 3400 };
 const E = {
   tear: 'cubic-bezier(.76,0,.24,1)',
@@ -235,6 +237,7 @@ export function initPeek(logo: HTMLElement, boundary?: HTMLElement): PeekApi | n
     fitBubble();
     logo.setAttribute('data-talk', '');
     set('talking');
+    track('peek_hi'); // someone found the easter egg
     if (RM.matches) return;
     if (bub && !outAnims.has(bub) && bub.playState === 'running') {
       bub.playbackRate = 1; // was being swallowed mid-entrance: carry on out instead
