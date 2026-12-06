@@ -8,5 +8,5 @@ export const site = {
   /** Placeholder — not linked anywhere yet. Replace with the real portfolio URL when needed. */
   mainPortfolioUrl: 'https://example.com',
   /** Google Analytics 4 Measurement ID, e.g. 'G-ABC123XYZ'. Leave empty to turn analytics off. */
-  gaMeasurementId: '',
+  gaMeasurementId: 'G-KDRVV5TZ3X',
 } as const;
