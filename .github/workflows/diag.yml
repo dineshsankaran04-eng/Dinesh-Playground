@@ -20,7 +20,7 @@ jobs:
           await p.goto('https://dineshsankaran04-eng.github.io/Dinesh-Playground/', { waitUntil: 'networkidle' });
           await p.waitForTimeout(2500);
           await p.click('.project-card__link'); await p.waitForSelector('.logo.peek.is-live'); await p.waitForTimeout(2500);
-          console.log('dataLayer:', JSON.stringify(await p.evaluate(() => (window.dataLayer || []).map((a) => [...a].slice(0, 3)))).slice(0, 900));
+          console.log('dataLayer:', JSON.stringify(await p.evaluate(() => (window.dataLayer || []).map((a) => (a && typeof a.length === "number" ? Array.from(a).slice(0, 3) : Object.keys(a || {}).slice(0, 3))))).slice(0, 900));
           console.log('GA requests:\n' + hits.map((h) => {
             const en = (h.match(/[?&]en=([^&]+)/) || [])[1]; const dt = (h.match(/[?&]dt=([^&]+)/) || [])[1];
             return '  ' + h.split('?')[0] + (en ? `  en=${en}` : '') + (dt ? `  dt=${decodeURIComponent(dt)}` : '') + (/[?&]tid=G-KDRVV5TZ3X/.test(h) || /id=G-KDRVV5TZ3X/.test(h) ? '  [G-KDRVV5TZ3X]' : '');
