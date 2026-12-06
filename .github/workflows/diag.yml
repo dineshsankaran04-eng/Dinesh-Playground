@@ -1,0 +1,40 @@
+name: Diagnose live site
+on:
+  push:
+    branches: [diag]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm init -y >/dev/null && npm i playwright@1 --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Probe
+        run: |
+          cat > probe.mjs <<'JS'
+          import { chromium } from 'playwright';
+          const urls = [
+            'https://dineshsankaran04-eng.github.io/Dinesh-Playground/',
+            'https://dineshsankaran04-eng.github.io/dinesh-playground/',
+            'https://dineshsankaran04-eng.github.io/Dinesh-Playground/explorations/interactive-peek-logo',
+          ];
+          const b = await chromium.launch();
+          for (const u of urls) {
+            const p = await b.newPage();
+            const log = [];
+            p.on('console', (m) => log.push(`console.${m.type()}: ${m.text()}`));
+            p.on('pageerror', (e) => log.push(`PAGEERROR: ${e.message}\n${e.stack}`));
+            p.on('requestfailed', (r) => log.push(`REQFAILED: ${r.url()} ${r.failure()?.errorText}`));
+            p.on('response', (r) => { if (r.status() >= 400) log.push(`HTTP ${r.status()}: ${r.url()}`); });
+            const res = await p.goto(u, { waitUntil: 'networkidle' }).catch((e) => ({ status: () => 'ERR ' + e.message }));
+            await p.waitForTimeout(1500);
+            const html = await p.content();
+            const root = await p.evaluate(() => document.getElementById('root')?.innerHTML.length ?? -1);
+            const scripts = await p.evaluate(() => [...document.scripts].map((s) => s.src || '[inline]'));
+            console.log(`\n===== ${u}\nstatus=${res.status()} rootLen=${root} scripts=${JSON.stringify(scripts)}\nhead: ${html.slice(0, 900).replace(/\s+/g, ' ')}`);
+            console.log(log.join('\n') || '(no console/errors)');
+            await p.close();
+          }
+          await b.close();
+          JS
+          node probe.mjs
