@@ -40,8 +40,11 @@ export function ExperimentPage() {
     <div className="experiment page">
       <div className="experiment__bar">
         <Link to="/" className="label experiment__back">
-          ← All explorations
+          ← <span className="experiment__back-text">All experiments</span>
         </Link>
+        <span className="label experiment__name" aria-hidden="true">
+          {experiment.title}
+        </span>
         <span className="label experiment__count">
           {pad(index)} / {pad(total)}
         </span>

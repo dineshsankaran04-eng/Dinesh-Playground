@@ -1,91 +1,127 @@
+/*
+ * A card is a quiet grey plinth. The object sits in it, unlabelled, like the reference.
+ * Title + category appear on hover/focus (and stay visible on touch screens).
+ */
 .project-card {
   --card-bg: var(--color-surface);
+  --pad: clamp(0.75rem, 9%, 2.5rem);
   transition: transform var(--dur-base) var(--ease-out);
 }
 
 .project-card__link {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  aspect-ratio: var(--card-ratio, 4 / 5);
+  position: relative;
+  display: block;
+  aspect-ratio: var(--card-ratio, 0.9);
   background: var(--card-bg);
   border-radius: var(--radius-card);
   overflow: hidden;
   cursor: pointer;
-  transition:
-    box-shadow var(--dur-base) var(--ease-out),
-    background-color var(--dur-base) var(--ease-out);
+  transition: background-color var(--dur-base) var(--ease-out);
 }
 
-.project-card__stage {
-  --stage-pad: clamp(0.75rem, 7%, 2rem);
-  position: relative;
-  min-height: 0;
-}
-
-/* Absolutely centred so it can never spill into the label row; proportions are always kept. */
+/* Centred object — never stretched, never larger than the plinth */
 .project-card__preview {
   position: absolute;
-  inset: var(--stage-pad) var(--stage-pad) 0;
+  inset: var(--pad);
   margin: auto;
   width: calc(var(--preview-scale, 0.7) * 100%);
   height: auto;
-  max-width: calc(100% - 2 * var(--stage-pad));
-  max-height: calc(var(--preview-max-h, 1) * (100% - var(--stage-pad)));
+  max-width: calc(100% - 2 * var(--pad));
+  max-height: calc(var(--preview-max-h, 1) * (100% - 2 * var(--pad)));
   object-fit: contain;
   user-select: none;
   transition: transform var(--dur-slow) var(--ease-out);
 }
 
+/* Bleed: the object runs off one edge and is cropped by the card */
+.project-card__link[data-bleed='bottom'] .project-card__preview {
+  inset: var(--pad) 0 auto;
+  margin: 0 auto;
+  max-width: none;
+  max-height: none;
+  transform-origin: 50% 100%;
+}
+
+.project-card__link[data-bleed='right'] .project-card__preview {
+  inset: 0 auto 0 var(--pad);
+  margin: auto 0;
+  max-width: none;
+  max-height: none;
+  transform-origin: 0 50%;
+}
+
 .project-card__meta {
+  position: absolute;
+  inset: auto 0 0;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4) var(--space-4);
+  padding: var(--space-3) var(--space-3);
+  background: linear-gradient(to top, var(--card-bg) 55%, transparent);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
 }
 
 .project-card__title {
-  font-size: var(--text-sm);
+  min-width: 0;
+  font-size: var(--text-xs);
   font-weight: 500;
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-title);
-  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .project-card__category {
   flex-shrink: 0;
+  font-size: 0.625rem;
   color: var(--color-text-muted);
 }
 
-/* Interaction — subtle, only for devices that truly hover */
+/* Hover devices: labels hidden until hover/focus; subtle lift */
 @media (hover: hover) and (pointer: fine) {
-  .project-card:hover {
-    transform: translateY(-3px);
+  .project-card__meta {
+    opacity: 0;
+    transform: translateY(4px);
   }
 
-  .project-card:hover .project-card__link {
-    box-shadow: var(--shadow-lift);
+  .project-card:hover .project-card__meta,
+  .project-card__link:focus-visible .project-card__meta {
+    opacity: 1;
+    transform: none;
+  }
+
+  .project-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .project-card:hover {
+    --card-bg: var(--color-surface-hover);
   }
 
   .project-card:hover .project-card__preview {
-    transform: scale(1.025);
+    transform: scale(1.03);
   }
 }
 
-.project-card:active {
-  transform: translateY(-1px) scale(0.995);
-}
-
 .project-card__link:focus-visible {
-  outline-offset: 4px;
+  outline-offset: 3px;
   border-radius: var(--radius-card);
 }
 
 @media (max-width: 479px) {
+  .project-card {
+    --pad: 0.875rem;
+  }
+
   .project-card__meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
-    padding: var(--space-2) var(--space-3) var(--space-3);
+    padding: var(--space-2);
+  }
+
+  .project-card__category {
+    display: none;
   }
 }

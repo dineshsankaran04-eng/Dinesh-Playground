@@ -1,7 +1,7 @@
 .home__hero {
   display: grid;
-  gap: var(--space-5);
-  padding-block: clamp(3rem, 2rem + 6vw, 8rem) clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+  gap: var(--space-4);
+  padding-block: clamp(2.5rem, 1.5rem + 5vw, 6.5rem) clamp(2rem, 1rem + 3.5vw, 4.5rem);
 }
 
 .home__title {
@@ -11,10 +11,28 @@
   font-variation-settings: 'opsz' 96;
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-hero);
+  margin-left: -0.05em; /* optical alignment with the grid edge */
+}
+
+/* A tiny bit of play: the full stop bounces once on load */
+.home__title-dot {
+  display: inline-block;
+  animation: dot-drop var(--dur-slow) var(--ease-out) 300ms both;
+}
+
+@keyframes dot-drop {
+  from {
+    transform: translateY(-0.6em);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0.04em);
+    opacity: 1;
+  }
 }
 
 .home__intro {
-  max-width: 34ch;
+  max-width: 36ch;
   font-size: var(--text-lg);
   line-height: var(--leading-body);
   color: var(--color-text-muted);
@@ -29,9 +47,8 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding-block: var(--space-4);
-  margin-bottom: var(--space-4);
-  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .home__count {

@@ -11,7 +11,7 @@ export function NotFound() {
       <h1 className="simple-page__title">Nothing exhibited here.</h1>
       <p className="simple-page__text">This one may have moved, or never existed.</p>
       <Link to="/" className="label simple-page__link">
-        ← All explorations
+        ← All experiments
       </Link>
     </div>
   );

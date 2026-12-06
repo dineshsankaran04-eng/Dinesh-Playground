@@ -1,14 +1,12 @@
 import { Outlet, ScrollRestoration } from 'react-router';
-import { Header } from '../Header/Header';
 
-/** Shared chrome for gallery-style pages. */
+/** Shared shell. No global nav: the homepage is the hub, experiment pages carry their own bar. */
 export function Layout() {
   return (
     <>
       <a href="#main" className="skip-link label">
         Skip to content
       </a>
-      <Header />
       <main id="main">
         <Outlet />
       </main>

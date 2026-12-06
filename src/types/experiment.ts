@@ -14,12 +14,17 @@ export interface ExperimentThumbnail {
  * The card is a neutral container; the preview is an object exhibited inside it.
  */
 export interface PreviewConfig {
-  /** Card container ratio as width / height, e.g. 4/5 for a tall card. Drives masonry height. */
+  /** Card container ratio as width / height. ~0.9 matches the reference; vary it for masonry rhythm. */
   containerRatio: number;
   /** Preview width as a fraction of the container (0–1). Small objects stay small. */
   scale: number;
   /** Optional cap on preview height as a fraction of the container (0–1). */
   maxHeight?: number;
+  /**
+   * Let the object run off one edge of the card, like a phone cropped at the bottom
+   * or a browser window cut off on the right. Default: 'none' (centred).
+   */
+  bleed?: 'none' | 'bottom' | 'right';
   /** Optional container colour override, used sparingly. */
   background?: string;
 }

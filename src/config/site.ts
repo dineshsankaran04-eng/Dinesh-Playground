@@ -2,10 +2,9 @@
  * Site-wide settings. Change these without touching components.
  */
 export const site = {
-  name: 'Welcome, not.',
-  shortName: 'WELCOME, NOT.',
+  name: 'Playground',
   description:
-    'A little corner of the internet where I experiment with interfaces, interactions and ideas. Some useful, some weird, all worth exploring.',
-  /** Placeholder — replace with the real portfolio URL. */
+    'Interfaces, interactions and half-formed ideas, made to be touched, not just looked at. Some useful, some odd. Pick one and play.',
+  /** Placeholder — not linked anywhere yet. Replace with the real portfolio URL when needed. */
   mainPortfolioUrl: 'https://example.com',
 } as const;

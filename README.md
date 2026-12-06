@@ -1,4 +1,4 @@
-# Welcome, not.
+# Playground
 
 A playground for interface experiments. Each experiment is a real React component with its own page at `/explorations/<slug>`.
 
@@ -28,8 +28,8 @@ src/
   lib/experiments.ts      query layer the UI reads from (swap point for a future CMS)
   types/experiment.ts     registry types
   experiments/<slug>/     one folder per experiment
-  components/             Header, Gallery, ProjectCard, Layout, ErrorBoundary …
-  pages/                  Home, ExperimentPage, About, NotFound
+  components/             Gallery, ProjectCard, Layout, ErrorBoundary …
+  pages/                  Home, ExperimentPage, NotFound
   hooks/                  usePageMeta, useElementWidth
   styles/                 tokens.css (design system), global.css
 public/thumbnails/        gallery preview images

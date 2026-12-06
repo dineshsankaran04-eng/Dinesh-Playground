@@ -14,6 +14,7 @@ interface ProjectCardProps {
 export function ProjectCard({ experiment, priority = false, headingLevel = 'h3' }: ProjectCardProps) {
   const { slug, title, category, thumbnail, preview } = experiment;
   const Heading = headingLevel;
+  const bleed = preview.bleed ?? 'none';
 
   const style = {
     '--card-ratio': preview.containerRatio,
@@ -24,19 +25,17 @@ export function ProjectCard({ experiment, priority = false, headingLevel = 'h3' 
 
   return (
     <article className="project-card" style={style}>
-      <Link to={experimentPath(slug)} className="project-card__link">
-        <div className="project-card__stage">
-          <img
-            className="project-card__preview"
-            src={thumbnail.src}
-            width={thumbnail.width}
-            height={thumbnail.height}
-            alt={thumbnail.alt}
-            loading={priority ? 'eager' : 'lazy'}
-            decoding="async"
-            draggable={false}
-          />
-        </div>
+      <Link to={experimentPath(slug)} className="project-card__link" data-bleed={bleed}>
+        <img
+          className="project-card__preview"
+          src={thumbnail.src}
+          width={thumbnail.width}
+          height={thumbnail.height}
+          alt={thumbnail.alt}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          draggable={false}
+        />
         <div className="project-card__meta">
           <Heading className="project-card__title">{title}</Heading>
           <span className="project-card__category label">{category}</span>

@@ -1,12 +1,12 @@
 /*
- * Welcome, not. — design tokens
+ * Playground — design tokens
  * Quiet, warm, editorial. The experiments bring the colour.
  */
 :root {
   /* Colour */
-  --color-bg: #f5f4f1;
-  --color-surface: #efeeeb;
-  --color-surface-hover: #ebeae6;
+  --color-bg: #ffffff;
+  --color-surface: #f4f3f1;
+  --color-surface-hover: #efeeeb;
   --color-text: #191919;
   --color-text-muted: #777570;
   --color-border: #e2e0db;
@@ -49,13 +49,13 @@
 
   /* Layout */
   --page-max: 1640px;
-  --page-gutter: clamp(1rem, 0.4rem + 3vw, 3rem);
+  --page-gutter: clamp(0.75rem, 0.4rem + 1.4vw, 1.5rem);
   --header-height: 3.5rem;
-  --gallery-gap: clamp(0.625rem, 0.3rem + 1.2vw, 1.25rem);
+  --gallery-gap: clamp(0.5rem, 0.3rem + 0.6vw, 0.875rem);
 
   /* Shape — restrained, not bubbly */
   --radius-sm: 3px;
-  --radius-card: 6px;
+  --radius-card: 4px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
