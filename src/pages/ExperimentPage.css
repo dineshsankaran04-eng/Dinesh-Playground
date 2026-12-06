@@ -1,0 +1,52 @@
+/* Phase 1 shell — refined in Phase 3 */
+.experiment__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--header-height);
+}
+
+.experiment__back,
+.experiment__count {
+  color: var(--color-text-muted);
+}
+
+.experiment__back:hover {
+  color: var(--color-text);
+}
+
+.experiment__info {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-7) var(--space-6);
+  max-width: 48rem;
+}
+
+.experiment__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.experiment__desc {
+  color: var(--color-text-muted);
+}
+
+.experiment__category {
+  color: var(--color-text-muted);
+}
+
+.experiment__stage {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  margin-bottom: var(--space-9);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  touch-action: pan-y;
+}
+
+.experiment__status {
+  color: var(--color-text-muted);
+}

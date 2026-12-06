@@ -1,0 +1,77 @@
+/*
+ * Welcome, not. — design tokens
+ * Quiet, warm, editorial. The experiments bring the colour.
+ */
+:root {
+  /* Colour */
+  --color-bg: #f5f4f1;
+  --color-surface: #efeeeb;
+  --color-surface-hover: #ebeae6;
+  --color-text: #191919;
+  --color-text-muted: #777570;
+  --color-border: #e2e0db;
+  --color-border-strong: #d3d0c9;
+  --color-focus: #191919;
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+  --font-text: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+
+  --text-2xs: 0.6875rem; /* 11px — labels */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-hero: clamp(3.25rem, 1.6rem + 7vw, 7.5rem);
+
+  --leading-tight: 0.95;
+  --leading-snug: 1.25;
+  --leading-body: 1.55;
+
+  --tracking-hero: -0.045em;
+  --tracking-title: -0.01em;
+  --tracking-label: 0.08em;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Layout */
+  --page-max: 1640px;
+  --page-gutter: clamp(1rem, 0.4rem + 3vw, 3rem);
+  --header-height: 3.5rem;
+  --gallery-gap: clamp(0.625rem, 0.3rem + 1.2vw, 1.25rem);
+
+  /* Shape — restrained, not bubbly */
+  --radius-sm: 3px;
+  --radius-card: 6px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 560ms;
+
+  /* Elevation — used once, on card hover */
+  --shadow-lift: 0 1px 2px rgb(25 25 25 / 0.04), 0 8px 24px -12px rgb(25 25 25 / 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

@@ -1,0 +1,91 @@
+.project-card {
+  --card-bg: var(--color-surface);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.project-card__link {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  aspect-ratio: var(--card-ratio, 4 / 5);
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    box-shadow var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.project-card__stage {
+  --stage-pad: clamp(0.75rem, 7%, 2rem);
+  position: relative;
+  min-height: 0;
+}
+
+/* Absolutely centred so it can never spill into the label row; proportions are always kept. */
+.project-card__preview {
+  position: absolute;
+  inset: var(--stage-pad) var(--stage-pad) 0;
+  margin: auto;
+  width: calc(var(--preview-scale, 0.7) * 100%);
+  height: auto;
+  max-width: calc(100% - 2 * var(--stage-pad));
+  max-height: calc(var(--preview-max-h, 1) * (100% - var(--stage-pad)));
+  object-fit: contain;
+  user-select: none;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.project-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.project-card__title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-title);
+  min-width: 0;
+}
+
+.project-card__category {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+/* Interaction — subtle, only for devices that truly hover */
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .project-card:hover .project-card__link {
+    box-shadow: var(--shadow-lift);
+  }
+
+  .project-card:hover .project-card__preview {
+    transform: scale(1.025);
+  }
+}
+
+.project-card:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+.project-card__link:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--radius-card);
+}
+
+@media (max-width: 479px) {
+  .project-card__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+}
