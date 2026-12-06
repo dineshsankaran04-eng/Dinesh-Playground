@@ -54,6 +54,9 @@ export function ExperimentPage() {
         <h1 className="experiment__title">{experiment.title}</h1>
         <p className="experiment__desc">{experiment.description}</p>
         <p className="label experiment__category">{experiment.category}</p>
+        {experiment.instructions && (
+          <p className="experiment__hint">{experiment.instructions}</p>
+        )}
       </header>
 
       <section className="experiment__stage" aria-label={`${experiment.title} — interactive`}>
@@ -61,9 +64,11 @@ export function ExperimentPage() {
           resetKey={slug}
           fallback={<p className="label experiment__status">This experiment failed to load.</p>}
         >
-          <Suspense fallback={<p className="label experiment__status">Loading…</p>}>
-            <Component />
-          </Suspense>
+          <div className="experiment__object" style={{ maxWidth: experiment.stage.width }}>
+            <Suspense fallback={<p className="label experiment__status">Loading…</p>}>
+              <Component />
+            </Suspense>
+          </div>
         </ErrorBoundary>
       </section>
     </div>

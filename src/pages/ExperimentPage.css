@@ -64,7 +64,20 @@
   margin-bottom: var(--space-9);
   background: var(--color-surface);
   border-radius: var(--radius-card);
+  padding: clamp(1rem, 4vw, 4rem);
   touch-action: pan-y;
+}
+
+/* The component's box: sized by the experiment, never stretched past stage.width */
+.experiment__object {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.experiment__hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .experiment__status {
