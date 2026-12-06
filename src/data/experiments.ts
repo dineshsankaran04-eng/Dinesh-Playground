@@ -26,9 +26,9 @@ export const experiments: ExperimentDefinition[] = [
     tech: ['React', 'Web Animations API', 'SVG'],
     thumbnail: {
       src: '/thumbnails/interactive-peek-logo.webp',
-      width: 871,
-      height: 575,
-      alt: 'A hand-inked DK logo torn open on a dark screen, with Dinesh peeking through and saying hi',
+      width: 1088,
+      height: 726,
+      alt: 'A hand-inked tear in a dark screen with Dinesh peeking through',
     },
     preview: { containerRatio: 0.9, scale: 0.86 },
     stage: { sizing: 'responsive', width: 960 },
