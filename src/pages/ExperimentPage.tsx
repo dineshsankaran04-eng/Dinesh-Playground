@@ -39,8 +39,11 @@ export function ExperimentPage() {
   return (
     <div className="experiment page">
       <div className="experiment__bar">
-        <Link to="/" className="label experiment__back">
-          ← <span className="experiment__back-text">All experiments</span>
+        <Link to="/" className="experiment__back">
+          <span className="experiment__back-arrow" aria-hidden="true">
+            ←
+          </span>
+          <span>All experiments</span>
         </Link>
         <span className="label experiment__name" aria-hidden="true">
           {experiment.title}

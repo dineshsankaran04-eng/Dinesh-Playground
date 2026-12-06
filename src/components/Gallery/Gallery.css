@@ -12,6 +12,12 @@
   min-width: 0;
 }
 
+/* Grey plinths waiting for future experiments: same surface as a card, no interaction */
+.gallery__placeholder {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+}
+
 /* Empty state uses the same exhibition language as a card */
 .gallery--empty {
   display: block;

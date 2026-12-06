@@ -18,18 +18,37 @@ function columnsFor(width: number): number {
   return 1;
 }
 
+/** Placeholder plinths keep the grid looking intentional while the collection is small. */
+const MIN_ROWS = 3;
+const PLACEHOLDER_RATIO = 0.9;
+
+type Slot =
+  | { kind: 'experiment'; item: ExperimentMeta; index: number }
+  | { kind: 'placeholder'; key: string };
+
+/** Real experiments first, then grey plinths up to MIN_ROWS rows, or to complete the last row. */
+function withPlaceholders(items: ExperimentMeta[], columns: number): Slot[] {
+  const slots: Slot[] = items.map((item, index) => ({ kind: 'experiment', item, index }));
+  const target = Math.max(columns * MIN_ROWS, Math.ceil(items.length / columns) * columns);
+  for (let i = items.length; i < target; i++) slots.push({ kind: 'placeholder', key: `placeholder-${i}` });
+  return slots;
+}
+
+const ratioOf = (slot: Slot) =>
+  slot.kind === 'experiment' ? slot.item.preview.containerRatio : PLACEHOLDER_RATIO;
+
 /**
  * Shortest-column masonry. Card heights are known up front from each preview's
  * container ratio, so placement is stable — no measuring, no jumping.
  */
-function distribute(items: ExperimentMeta[], columns: number) {
-  const cols: { item: ExperimentMeta; index: number }[][] = Array.from({ length: columns }, () => []);
+function distribute(slots: Slot[], columns: number) {
+  const cols: Slot[][] = Array.from({ length: columns }, () => []);
   const heights = new Array<number>(columns).fill(0);
-  items.forEach((item, index) => {
+  slots.forEach((slot) => {
     let target = 0;
     for (let c = 1; c < columns; c++) if (heights[c] < heights[target] - 1e-6) target = c;
-    cols[target].push({ item, index });
-    heights[target] += 1 / item.preview.containerRatio;
+    cols[target].push(slot);
+    heights[target] += 1 / ratioOf(slot);
   });
   return cols;
 }
@@ -37,7 +56,10 @@ function distribute(items: ExperimentMeta[], columns: number) {
 export function Gallery({ experiments, priorityCount = 4 }: GalleryProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const columns = width ? columnsFor(width) : 1;
-  const layout = useMemo(() => distribute(experiments, columns), [experiments, columns]);
+  const layout = useMemo(
+    () => distribute(withPlaceholders(experiments, columns), columns),
+    [experiments, columns],
+  );
 
   if (experiments.length === 0) {
     return (
@@ -59,9 +81,22 @@ export function Gallery({ experiments, priorityCount = 4 }: GalleryProps) {
     >
       {layout.map((column, c) => (
         <div className="gallery__column" key={c}>
-          {column.map(({ item, index }) => (
-            <ProjectCard key={item.id} experiment={item} priority={index < priorityCount} />
-          ))}
+          {column.map((slot) =>
+            slot.kind === 'experiment' ? (
+              <ProjectCard
+                key={slot.item.id}
+                experiment={slot.item}
+                priority={slot.index < priorityCount}
+              />
+            ) : (
+              <div
+                key={slot.key}
+                className="gallery__placeholder"
+                style={{ aspectRatio: PLACEHOLDER_RATIO }}
+                aria-hidden="true"
+              />
+            ),
+          )}
         </div>
       ))}
     </div>
