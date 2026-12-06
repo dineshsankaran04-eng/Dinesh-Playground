@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
+import { asset } from '../../lib/asset';
 import { experimentPath } from '../../lib/experiments';
 import type { ExperimentMeta } from '../../types/experiment';
 import './ProjectCard.css';
@@ -28,7 +29,7 @@ export function ProjectCard({ experiment, priority = false, headingLevel = 'h3' 
       <Link to={experimentPath(slug)} className="project-card__link" data-bleed={bleed}>
         <img
           className="project-card__preview"
-          src={thumbnail.src}
+          src={asset(thumbnail.src)}
           width={thumbnail.width}
           height={thumbnail.height}
           alt={thumbnail.alt}

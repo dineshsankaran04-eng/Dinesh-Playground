@@ -34,3 +34,11 @@ src/
   styles/                 tokens.css (design system), global.css
 public/thumbnails/        gallery preview images
 ```
+
+## Deploy (GitHub Pages)
+
+Every push to `main` builds and publishes the site via `.github/workflows/deploy.yml`.
+One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
+
+Live at `https://dineshsankaran04-eng.github.io/Dinesh-Playground/`. The build sets the base path
+from the repo name; direct links to `/explorations/<slug>` work via a generated `404.html`.

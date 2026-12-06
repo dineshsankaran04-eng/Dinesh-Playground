@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { site } from '../config/site';
+import { asset } from '../lib/asset';
 
 interface PageMeta {
   /** Page title without the site suffix. Omit for the site name alone. */
@@ -30,6 +31,6 @@ export function usePageMeta({ title, description, image }: PageMeta) {
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:url', window.location.href);
     setMeta('name', 'twitter:card', image ? 'summary_large_image' : 'summary');
-    if (image) setMeta('property', 'og:image', new URL(image, window.location.origin).href);
+    if (image) setMeta('property', 'og:image', new URL(asset(image), window.location.origin).href);
   }, [title, description, image]);
 }
