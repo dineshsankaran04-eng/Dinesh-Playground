@@ -13,18 +13,20 @@ jobs:
         run: |
           cat > probe.mjs <<'JS'
           import { chromium } from 'playwright';
-          const b = await chromium.launch(); const p = await b.newPage();
-          const hits = [];
-          p.on('request', (r) => { const u = r.url(); if (/googletagmanager|google-analytics|analytics\.google/.test(u)) hits.push(u.replace(/^https:\/\//, '').slice(0, 220)); });
-          p.on('pageerror', (e) => console.log('PAGEERROR', e.message));
+          const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+          const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+          const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
           await p.goto('https://dineshsankaran04-eng.github.io/Dinesh-Playground/', { waitUntil: 'networkidle' });
-          await p.waitForTimeout(2500);
-          await p.click('.project-card__link'); await p.waitForSelector('.logo.peek.is-live'); await p.waitForTimeout(2500);
-          console.log('dataLayer:', JSON.stringify(await p.evaluate(() => (window.dataLayer || []).map((a) => (a && typeof a.length === "number" ? Array.from(a).slice(0, 3) : Object.keys(a || {}).slice(0, 3))))).slice(0, 900));
-          console.log('GA requests:\n' + hits.map((h) => {
-            const en = (h.match(/[?&]en=([^&]+)/) || [])[1]; const dt = (h.match(/[?&]dt=([^&]+)/) || [])[1];
-            return '  ' + h.split('?')[0] + (en ? `  en=${en}` : '') + (dt ? `  dt=${decodeURIComponent(dt)}` : '') + (/[?&]tid=G-KDRVV5TZ3X/.test(h) || /id=G-KDRVV5TZ3X/.test(h) ? '  [G-KDRVV5TZ3X]' : '');
-          }).join('\n'));
+          console.log('home cards:', await p.locator('.project-card').count(), 'placeholders:', await p.locator('.gallery__placeholder').count());
+          await p.click('a[href$="/explorations/name-in-3d"]');
+          await p.waitForSelector('.name-demo .name', { timeout: 15000 });
+          await p.waitForTimeout(4000);
+          console.log('name page:', JSON.stringify(await p.evaluate(() => ({ title: document.title, webgl: document.querySelector('.name')?.classList.contains('d3'), canvas: !!document.querySelector('.name-demo canvas'), archivo: document.fonts.check('900 100px Archivo'), onNow: [...document.querySelectorAll('.name .l')].filter((l) => l.classList.contains('on')).length }))));
+          const L = p.locator('.name .l').nth(3); await L.hover(); await p.waitForTimeout(1200);
+          console.log('hover E on:', await L.evaluate((el) => el.classList.contains('on')));
+          await p.click('.experiment__back'); await p.waitForSelector('.home__title');
+          console.log('canvases after leaving:', await p.locator('canvas').count());
+          console.log('errors:', errs.join(' | ') || 'none');
           await b.close();
           JS
           node probe.mjs
