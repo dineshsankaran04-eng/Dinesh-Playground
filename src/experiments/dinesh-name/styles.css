@@ -1,0 +1,130 @@
+/*
+ * DINESH, name animation. Original name.css + name3d.css; the only changes are:
+ * tokens scoped to .name-demo (not :root), and sizes taken from the demo canvas instead of the window.
+ * Playground additions are at the bottom.
+ */
+/* DINESH name: tokens and the six letters. Pulled out of the portfolio hero (hero.css + base.css). */
+.name-demo {
+  color-scheme: dark;
+  --ink: #1a1717;
+  --ink2: #242020;
+  --crim: #d9143a;
+  --wine: #5a1220;
+  --cream: #f6d9a6;
+  --gold: #f2b84b;
+  --hand: 'Kalam', cursive;
+  --head: 'Archivo', system-ui, sans-serif;
+  --body: 'Outfit', system-ui, sans-serif;
+}
+.name-demo * { box-sizing: border-box; min-width: 0; }
+
+/* the column that holds the name */
+.name-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.name-block::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1100px, 120cqi);
+  height: 150%;
+  transform: translate(-50%, -46%);
+  background: radial-gradient(closest-side, rgba(22, 19, 20, 0.92), rgba(22, 19, 20, 0));
+  z-index: -1;
+  pointer-events: none;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.name {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  font: 900 clamp(34px, 13.5cqi, 170px)/0.9 var(--head);
+  font-stretch: 118%;
+  letter-spacing: -0.01em;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+.lw {
+  position: relative;
+  display: inline-block;
+}
+.lw:has(.on) {
+  z-index: 4;
+}
+.l {
+  all: unset;
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  color: var(--cream);
+  padding: 0 0.01em;
+  -webkit-text-stroke: 0.01em var(--cream);
+  text-shadow: 0 0.02em 0 rgba(0, 0, 0, 0.45);
+  -webkit-tap-highlight-color: transparent;
+}
+.l:focus-visible {
+  outline: 2px dashed var(--crim);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+/* without WebGL the letters simply pop on hover */
+.name:not(.d3) .l {
+  transition: transform 0.45s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+.name:not(.d3) .l.on {
+  transform: translateY(-0.07em) scale(1.1) rotate(var(--r));
+}
+@container (max-width: 560px) {
+  .name {
+    font-size: 16.5cqi;
+  }
+}
+
+/* DINESH in 3D: one WebGL canvas laid over the name; the flat glyph fades out as its letter grows */
+.d3cv {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+}
+.name.d3 .l {
+  transition: none;
+}
+.name.d3 .l.on {
+  text-shadow: none;
+}
+
+/* ===================== Playground adaptation ===================== */
+
+/* the ink stage the name lives on (was the full-window .frame in the standalone page) */
+.name-demo {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  color: var(--cream);
+  font-family: var(--body);
+  background: radial-gradient(ellipse 70% 60% at 50% 55%, #241c1c, var(--ink) 70%);
+  isolation: isolate;
+}
+
+/* the site's global `canvas { max-width: 100% }` would squeeze the WebGL canvas, which is
+   deliberately wider than the name (it overhangs so the worlds can grow past the letters) */
+.name-demo .d3cv {
+  max-width: none;
+}
+
+@media (max-width: 640px) {
+  .name-demo {
+    aspect-ratio: 4 / 3;
+  }
+}
