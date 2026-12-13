@@ -19,6 +19,10 @@ npm run build      # outputs to dist/
 
 It then shows up in the gallery, gets its own route, and joins the previous/next sequence.
 
+It is also listed in `experiments.json`, which every build publishes beside the site
+(`/Dinesh-Playground/experiments.json`). The main portfolio reads that file to show the latest
+experiments, newest `date` first, so give each new entry its real date.
+
 ## Structure
 
 ```
